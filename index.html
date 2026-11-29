@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARENA BREAKOUT - КАРТА ЛУТА</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <title>ARENA BREAKOUT — КАРТА ЛУТА</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div id="map"></div>
 
-  <button id="open-filters-btn" class="floating-btn">Карта и Фильтры</button>
+  <button id="open-filters-btn" class="floating-btn" type="button">Карта и Фильтры</button>
 
-  <div id="sidebar" class="sidebar">
+  <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
       <h2>Карта и Фильтры</h2>
-      <button id="close-sidebar-btn" class="close-btn">&times;</button>
+      <button id="close-sidebar-btn" class="close-btn" type="button" aria-label="Закрыть панель">&times;</button>
     </div>
 
     <div class="sidebar-content">
@@ -46,7 +46,6 @@
           <img src="map/tv_1f.jpg" alt="ТВ">
           <span class="map-card-title">ТВ</span>
         </div>
-
         <div class="map-card" data-map="bay_area">
           <img src="map/Район залива.jpg" alt="Район залива">
           <span class="map-card-title">Район залива</span>
@@ -59,29 +58,29 @@
 
       <!-- Переключатель этажей Аэропорта -->
       <div id="airport-floors" class="floor-selector" style="display: none;">
-        <button class="floor-btn" data-map="airport_1f">1 Этаж</button>
-        <button class="floor-btn" data-map="airport_2f">2 Этаж</button>
+        <button class="floor-btn" type="button" data-map="airport_1f">1 Этаж</button>
+        <button class="floor-btn" type="button" data-map="airport_2f">2 Этаж</button>
       </div>
-      
+
       <!-- Переключатель этажей Арсенала -->
       <div id="armory-floors" class="floor-selector" style="display: none;">
-        <button class="floor-btn" data-map="armory_b1">Подвал</button>
-        <button class="floor-btn" data-map="armory_1f">1 Этаж</button>
-        <button class="floor-btn" data-map="armory_2f">2 Этаж</button>
+        <button class="floor-btn" type="button" data-map="armory_b1">Подвал</button>
+        <button class="floor-btn" type="button" data-map="armory_1f">1 Этаж</button>
+        <button class="floor-btn" type="button" data-map="armory_2f">2 Этаж</button>
       </div>
 
       <!-- Переключатель этажей ТВ-Центра -->
       <div id="telecenter-floors" class="floor-selector" style="display: none;">
-        <button class="floor-btn" data-map="tv_1f">1 Этаж</button>
-        <button class="floor-btn" data-map="tv_2f">2 Этаж</button>
+        <button class="floor-btn" type="button" data-map="tv_1f">1 Этаж</button>
+        <button class="floor-btn" type="button" data-map="tv_2f">2 Этаж</button>
       </div>
 
-      <div class="section-title">Режим карты</div>
+      <div class="section-title">РЕЖИМ КАРТЫ</div>
       <div class="mode-selector" id="mode-selector"></div>
 
       <div class="section-title" style="margin-top: 15px;">ПОИСК МЕТКИ</div>
       <input type="text" id="filter-search" placeholder="Поиск по названию...">
-      <button id="reset-icon-filters-btn" class="action-btn secondary" style="display: none; margin-bottom: 10px; font-size: 12px; padding: 6px;">Сбросить выбор иконок</button>
+      <button id="reset-icon-filters-btn" class="action-btn secondary" type="button" style="display: none; margin-bottom: 10px; font-size: 12px; padding: 6px;">Сбросить выбор иконок</button>
 
       <div class="section-title" style="margin-top: 5px;">КАТЕГОРИИ</div>
       <div id="category-tree"></div>
@@ -93,12 +92,12 @@
         </div>
 
         <div id="add-marker-section" class="collapsible-content">
-          <div class="section-title">Показывать в режимах</div>
+          <div class="section-title">ПОКАЗЫВАТЬ В РЕЖИМАХ</div>
           <div class="modes-checkbox-group" id="marker-modes-container"></div>
+
           <input type="text" id="marker-title" placeholder="Название метки">
           <input type="text" id="marker-coords" placeholder="Координаты (кликните по карте)" readonly>
           <textarea id="marker-desc" placeholder="Описание" rows="3"></textarea>
-          
           <input type="text" id="marker-media" placeholder="Ссылка на фото/видео (URL)">
 
           <label for="marker-image-file" class="file-input-label">
@@ -135,28 +134,28 @@
             <div class="options-container icon-options-grid" id="icon-options"></div>
           </div>
 
-          <button id="add-marker-btn" class="action-btn">Добавить на карту</button>
-          <button id="cancel-edit-btn" class="action-btn secondary" style="display: none; margin-bottom: 8px;">Отменить редактирование</button>
-          <button id="save-json-btn" class="action-btn secondary">Сохранить markers.json</button>
+          <button id="add-marker-btn" class="action-btn" type="button">Добавить на карту</button>
+          <button id="cancel-edit-btn" class="action-btn secondary" type="button" style="display: none;">Отменить редактирование</button>
+          <button id="save-json-btn" class="action-btn secondary" type="button">Сохранить markers.json</button>
         </div>
       </div>
     </div>
-  </div>
+  </aside>
 
   <div id="custom-popup-overlay" class="custom-popup-overlay">
     <div class="custom-popup-card">
-      <button id="custom-popup-close" class="custom-popup-close">&times;</button>
+      <button id="custom-popup-close" class="custom-popup-close" type="button" aria-label="Закрыть окно">&times;</button>
       <div id="custom-popup-body"></div>
     </div>
   </div>
 
   <div id="confirm-modal" class="modal-overlay">
     <div class="modal-card">
-      <div class="section-title" style="margin-bottom: 12px; font-size: 14px;">Удаление метки</div>
-      <p style="font-size: 13px; color: #ccc; margin-bottom: 15px;">Вы действительно хотите удалить эту метку?</p>
+      <div class="section-title" style="margin-bottom: 12px; font-size: 13px; justify-content: center;">УДАЛЕНИЕ МЕТКИ</div>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">Вы действительно хотите удалить эту метку?</p>
       <div class="modal-actions">
-        <button id="cancel-delete-btn" class="action-btn secondary">Отмена</button>
-        <button id="confirm-delete-btn" class="action-btn" style="background: #dc2626;">Удалить</button>
+        <button id="cancel-delete-btn" class="action-btn secondary" type="button">Отмена</button>
+        <button id="confirm-delete-btn" class="action-btn" type="button" style="background: var(--danger); color: #fff;">Удалить</button>
       </div>
     </div>
   </div>

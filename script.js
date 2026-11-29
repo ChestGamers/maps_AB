@@ -179,8 +179,8 @@
     }
 
     popupBody.innerHTML = 
-      '<div style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #fff;">' + title + '</div>' +
-      (desc ? '<div style="font-size: 13px; color: #ccc; margin-bottom: 12px; line-height: 1.4;">' + desc + '</div>' : '') +
+      '<div style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fbbf24; padding-right: 32px;">' + title + '</div>' +
+      (desc ? '<div style="font-size: 13px; color: #d1d5db; margin-bottom: 12px; line-height: 1.45;">' + desc + '</div>' : '') +
       mediaHtml +
       actionBtnsHtml;
 
