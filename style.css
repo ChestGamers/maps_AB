@@ -62,20 +62,22 @@ html, body {
 /* --- КНОПКА МОБИЛЬНОГО МЕНЮ --- */
 .floating-btn {
   position: fixed;
-  bottom: 20px;
+  bottom: max(16px, env(safe-area-inset-bottom));
   left: 14px;
+  right: 14px;
+  justify-content: center;
   z-index: 1500;
   background: var(--accent);
   color: #0b0c0e;
   border: 1px solid #fbbf24;
   padding: 12px 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75), 0 0 18px rgba(245, 158, 11, 0.35);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -90,9 +92,9 @@ html, body {
 .sidebar {
   position: fixed;
   top: 0;
-  left: -380px;
+  left: -100%;
   width: 360px;
-  max-width: 92vw;
+  max-width: 100vw;
   height: 100%;
   background: var(--bg-panel);
   backdrop-filter: blur(16px);
@@ -114,7 +116,7 @@ html, body {
 
 .sidebar-header {
   padding: 16px 18px;
-  background: rgba(12, 13, 16, 0.9);
+  background: rgba(12, 13, 16, 0.95);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -128,6 +130,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
+  user-select: none;
 }
 
 .brand-dot {
@@ -149,9 +152,10 @@ html, body {
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
   cursor: pointer;
+  padding: 2px 6px;
 }
 
 .close-btn:hover {
@@ -159,7 +163,7 @@ html, body {
 }
 
 .sidebar-content {
-  padding: 14px 16px 28px;
+  padding: 14px 16px 36px;
   flex: 1;
 }
 
@@ -180,13 +184,14 @@ html, body {
 }
 
 .hud-panel-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  color: var(--text-main);
-  padding-bottom: 6px;
-  margin-bottom: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 5px;
+  margin-bottom: 6px;
   border-bottom: 1px solid var(--border-subtle);
-  letter-spacing: 0.3px;
+  letter-spacing: 0.5px;
 }
 
 .reset-link-btn {
@@ -258,59 +263,30 @@ html, body {
   color: var(--accent);
 }
 
-/* --- ПРАВЫЙ СТЕК: РЕЖИМЫ РЕЙДА И ЭТАЖИ СТОЛБИКОМ --- */
+/* --- ПАНЕЛЬ РЕЖИМОВ И ЭТАЖЕЙ: НА МОБИЛЬНОМ КОМПАКТНО СВЕРХУ --- */
 .hud-right-stack {
   position: fixed;
-  bottom: 20px;
-  right: 14px;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  bottom: auto;
   z-index: 1200;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: calc(100vw - 28px);
+  gap: 8px;
+  pointer-events: none;
 }
 
-.hud-modes-panel {
-  background: var(--bg-panel);
+.hud-modes-panel,
+.floor-selector {
+  pointer-events: auto;
+  background: rgba(18, 20, 24, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  padding: 10px;
-  min-width: 160px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
-}
-
-.mode-selector {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mode-btn {
-  padding: 8px 11px;
-  background: rgba(15, 16, 20, 0.85);
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  text-align: left;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-
-.mode-btn:hover {
-  color: var(--text-main);
-  border-color: var(--border-strong);
-}
-
-.mode-btn.active {
-  background: rgba(245, 158, 11, 0.16);
-  color: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+  padding: 8px 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
 }
 
 .hud-floors-panel {
@@ -318,51 +294,58 @@ html, body {
   flex-direction: column;
 }
 
-.floor-selector {
+/* На мобильном кнопки идут в строку с аккуратным переносом */
+.mode-selector {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  background: var(--bg-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 10px;
-  min-width: 160px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
+.floor-selector {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.floor-selector .hud-panel-label {
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.mode-btn,
 .floor-btn {
-  padding: 8px 10px;
-  background: rgba(15, 16, 20, 0.8);
+  padding: 6px 9px;
+  background: rgba(15, 16, 20, 0.88);
   color: var(--text-muted);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  text-align: left;
+  text-align: center;
   transition: all 0.2s;
   white-space: nowrap;
+  flex: 1 1 auto;
 }
 
+.mode-btn:hover,
 .floor-btn:hover {
   color: var(--text-main);
-  background: var(--bg-card-hover);
   border-color: var(--border-strong);
 }
 
+.mode-btn.active,
 .floor-btn.active {
   background: rgba(245, 158, 11, 0.18);
   color: var(--accent);
   border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.18);
 }
 
-.floor-selector .floor-btn:first-of-type {
-  border-bottom-color: var(--border-strong);
-  margin-bottom: 2px;
-}
-
+/* --- ДЕСКТОПНАЯ ВЕРСИЯ (ОТ 900PX): СТОЛБИК СПРАВА СНИЗУ --- */
 @media (min-width: 900px) {
   .floating-btn,
   .close-btn {
@@ -379,14 +362,52 @@ html, body {
   }
 
   .hud-right-stack {
+    top: auto;
+    left: auto;
     bottom: 20px;
     right: 20px;
+    width: 175px;
+    gap: 10px;
+  }
+
+  .hud-modes-panel,
+  .floor-selector {
+    padding: 10px;
+  }
+
+  .hud-panel-label {
+    font-size: 11px;
+    color: var(--text-main);
+    text-transform: none;
+    letter-spacing: 0.3px;
+  }
+
+  .mode-selector,
+  .floor-selector {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .mode-btn,
+  .floor-btn {
+    padding: 8px 11px;
+    font-size: 12px;
+    text-align: left;
+    flex: none;
+  }
+
+  .floor-selector .floor-btn:first-of-type {
+    border-bottom-color: var(--border-strong);
+    margin-bottom: 2px;
   }
 }
 
 /* --- ПОИСК И ИНПУТЫ --- */
 #filter-search,
 input[type="text"],
+input[type="password"],
 textarea {
   width: 100%;
   padding: 10px 12px;
@@ -402,6 +423,7 @@ textarea {
 
 #filter-search:focus,
 input[type="text"]:focus,
+input[type="password"]:focus,
 textarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
@@ -896,6 +918,38 @@ textarea {
   margin-top: 15px;
 }
 
+/* --- МОДАЛЬНОЕ ОКНО АДМИНИСТРАТОРА В СТИЛЕ HUD --- */
+.admin-modal-card {
+  width: 320px;
+  max-width: 92vw;
+  text-align: left;
+  background: var(--bg-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.88);
+  position: relative;
+}
+
+.admin-modal-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.admin-modal-error {
+  font-size: 12px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 7px;
+  padding: 7px 10px;
+  margin-bottom: 4px;
+}
+
 /* --- ПИНЫ НА КАРТЕ --- */
 .leaflet-marker-icon {
   filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.85));
@@ -925,54 +979,4 @@ textarea {
 .leaflet-marker-icon.glow-quest {
   filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.95)) drop-shadow(0 0 16px rgba(219, 39, 119, 0.75));
   z-index: 1000 !important;
-}
-
-/* --- МОДАЛЬНОЕ ОКНО АДМИНИСТРАТОРА В СТИЛЕ HUD --- */
-.admin-modal-card {
-  width: 320px;
-  max-width: 92vw;
-  text-align: left;
-  background: var(--bg-panel);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.88);
-  position: relative;
-}
-
-.admin-modal-desc {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.45;
-  margin-bottom: 12px;
-}
-
-.admin-modal-card input[type="password"] {
-  width: 100%;
-  padding: 10px 12px;
-  background: rgba(12, 13, 16, 0.92);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-main);
-  border-radius: 8px;
-  margin-bottom: 8px;
-  outline: none;
-  font-size: 13px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.admin-modal-card input[type="password"]:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.16);
-}
-
-.admin-modal-error {
-  font-size: 12px;
-  color: #fca5a5;
-  background: rgba(239, 68, 68, 0.14);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  border-radius: 7px;
-  padding: 7px 10px;
-  margin-bottom: 4px;
 }
