@@ -1,40 +1,174 @@
 (function () {
-  var ADMIN_PASSWORD = '1234'; // Укажите ваш пароль редактора
+  var ADMIN_PASSWORD = '1234';
+  var ADMIN_STORAGE_KEY = 'map_admin_pass';
 
   function isAdmin() {
-    return localStorage.getItem('map_admin_pass') === ADMIN_PASSWORD;
-  }
-
-  window.loginAdmin = function() {
-    var pass = prompt('Введите пароль редактора:');
-    if (pass === ADMIN_PASSWORD) {
-      localStorage.setItem('map_admin_pass', pass);
-      alert('Режим редактора включен!');
-      location.reload();
-    } else if (pass !== null) {
-      alert('Неверный пароль!');
-    }
-  };
-
-  window.logoutAdmin = function() {
-    localStorage.removeItem('map_admin_pass');
-    alert('Режим редактора выключен!');
-    location.reload();
-  };
-
-  function getSafeUserId() {
     try {
-      var savedId = localStorage.getItem('map_user_id');
-      if (savedId) return savedId;
-      var newId = 'user_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
-      localStorage.setItem('map_user_id', newId);
-      return newId;
+      return localStorage.getItem(ADMIN_STORAGE_KEY) === ADMIN_PASSWORD;
     } catch (e) {
-      return 'user_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+      return false;
     }
   }
 
-  var currentUserId = getSafeUserId();
+  function applyAdminSession(pass) {
+    try { localStorage.setItem(ADMIN_STORAGE_KEY, pass); } catch (e) {}
+    location.reload();
+  }
+
+  function clearAdminSession() {
+    try { localStorage.removeItem(ADMIN_STORAGE_KEY); } catch (e) {}
+    location.reload();
+  }
+
+  function openAdminModal(forceMode) {
+    var modal = document.getElementById('admin-modal');
+    var titleEl = document.getElementById('admin-modal-title');
+    var descEl = document.getElementById('admin-modal-desc');
+    var loginFieldsEl = document.getElementById('admin-login-fields');
+    var passInput = document.getElementById('admin-password-input');
+    var errEl = document.getElementById('admin-modal-error');
+    var confirmBtn = document.getElementById('confirm-admin-modal-btn');
+
+    var mode = forceMode || (isAdmin() ? 'logout' : 'login');
+    if (!modal) return;
+
+    if (errEl) {
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+    }
+
+    if (mode === 'logout') {
+      if (titleEl) titleEl.textContent = 'Выход из режима администратора';
+      if (descEl) descEl.textContent = 'Режим администратора активен. Завершить сеанс редактирования на этом устройстве?';
+      if (loginFieldsEl) loginFieldsEl.style.display = 'none';
+      if (confirmBtn) {
+        confirmBtn.textContent = 'Выйти';
+        confirmBtn.className = 'action-btn danger';
+        confirmBtn.style.marginBottom = '0';
+      }
+    } else {
+      if (titleEl) titleEl.textContent = 'Вход администратора';
+      if (descEl) descEl.textContent = 'Введите пароль для доступа к редактированию меток и сохранению markers.json.';
+      if (loginFieldsEl) loginFieldsEl.style.display = 'block';
+      if (passInput) passInput.value = '';
+      if (confirmBtn) {
+        confirmBtn.textContent = 'Войти';
+        confirmBtn.className = 'action-btn';
+        confirmBtn.style.marginBottom = '0';
+      }
+    }
+
+    modal.setAttribute('data-mode', mode);
+    modal.classList.add('active');
+
+    if (mode === 'login' && passInput) {
+      setTimeout(function () { passInput.focus(); }, 60);
+    }
+  }
+
+  function closeAdminModal() {
+    var modal = document.getElementById('admin-modal');
+    if (modal) modal.classList.remove('active');
+  }
+
+  window.loginAdmin = function () {
+    openAdminModal('login');
+  };
+
+  window.logoutAdmin = function () {
+    openAdminModal('logout');
+  };
+
+  // Вход по параметру в URL (?admin=ПАРОЛЬ или #admin=ПАРОЛЬ) с очисткой строки адреса
+  (function checkUrlAdminLogin() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var pass = params.get('admin');
+      var hadHashAdmin = false;
+      if (!pass && window.location.hash) {
+        var hashMatch = window.location.hash.match(/admin=([^&]+)/);
+        if (hashMatch && hashMatch[1]) {
+          pass = decodeURIComponent(hashMatch[1]);
+          hadHashAdmin = true;
+        }
+      }
+      if (pass === ADMIN_PASSWORD) {
+        try { localStorage.setItem(ADMIN_STORAGE_KEY, pass); } catch (e) {}
+        if (params.has('admin') || hadHashAdmin) {
+          params.delete('admin');
+          var queryStr = params.toString();
+          var cleanHash = hadHashAdmin ? '' : window.location.hash;
+          var cleanUrl = window.location.pathname + (queryStr ? '?' + queryStr : '') + cleanHash;
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, cleanUrl);
+          }
+        }
+      }
+    } catch (e) {}
+  })();
+
+  // Скрытый вход/выход: 5 быстрых нажатий на .brand-title в шапке сайдбара
+  (function bindHeaderAdminTrigger() {
+    var clicks = 0;
+    var timer = null;
+    document.addEventListener('click', function (e) {
+      var header = e.target.closest ? e.target.closest('.brand-title') : null;
+      if (!header) return;
+      clicks += 1;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        clicks = 0;
+      }, 1200);
+      if (clicks >= 5) {
+        clicks = 0;
+        openAdminModal(isAdmin() ? 'logout' : 'login');
+      }
+    });
+  })();
+
+  // Обработчики кастомного модального окна администратора
+  (function bindAdminModalEvents() {
+    document.addEventListener('click', function (e) {
+      var modal = document.getElementById('admin-modal');
+      if (!modal) return;
+
+      if (e.target.id === 'close-admin-modal' || e.target.id === 'cancel-admin-modal-btn' || e.target === modal) {
+        closeAdminModal();
+        return;
+      }
+
+      if (e.target.id === 'confirm-admin-modal-btn') {
+        var mode = modal.getAttribute('data-mode') || 'login';
+        if (mode === 'logout') {
+          clearAdminSession();
+          return;
+        }
+
+        var passInput = document.getElementById('admin-password-input');
+        var errEl = document.getElementById('admin-modal-error');
+        var entered = passInput ? passInput.value : '';
+
+        if (entered === ADMIN_PASSWORD) {
+          applyAdminSession(entered);
+        } else if (errEl) {
+          errEl.textContent = 'Неверный пароль';
+          errEl.style.display = 'block';
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var modal = document.getElementById('admin-modal');
+      if (!modal || !modal.classList.contains('active')) return;
+      if (e.key === 'Escape') {
+        closeAdminModal();
+      } else if (e.key === 'Enter' && e.target && e.target.id === 'admin-password-input') {
+        var btn = document.getElementById('confirm-admin-modal-btn');
+        if (btn) btn.click();
+      }
+    });
+  })();
+
   var map, markerGroup, currentOverlay;
   var markersData = [];
   var markerToDeleteId = null;
@@ -43,7 +177,7 @@
 
   var selectedCategoryValue = 'loot';
   var selectedSubcategoryValue = 'valuable';
-  var selectedIconValue = ''; 
+  var selectedIconValue = '';
 
   var MAP_MODES_CONFIG = {
     farm: [
@@ -70,68 +204,68 @@
       id: 'loot',
       title: 'Лут',
       subcategories: [
-        { 
-          id: 'valuable', 
-          title: 'Ценный', 
-          icons: ['icon/Сейф.svg', 'icon/Маленький сейф.webp', 'icon/Электронный сейф.svg', 'icon/касса.svg'] 
+        {
+          id: 'valuable',
+          title: 'Ценный',
+          icons: ['icon/Сейф.svg', 'icon/Маленький сейф.webp', 'icon/Электронный сейф.svg', 'icon/касса.svg']
         },
-        { 
-          id: 'military', 
-          title: 'Военный', 
-          icons: ['icon/Военный ПК.svg', 'icon/Ящик с премиальным оружием.svg', 'icon/Большой ящик с оружием.svg', 'icon/Средний ящик с оружием.svg', 'icon/Деревянный ящик с оружием.svg', 'icon/Ящик с патронами.svg', 'icon/Ящик для гранат.svg', 'icon/Военные припасы.svg', 'icon/Длинный ящик с оружием.svg', 'icon/Сброшенный с воздуха контейнер.svg', 'icon/Военный ящик.png', 'icon/Ящик с припасами для полевого боя.png'] 
+        {
+          id: 'military',
+          title: 'Военный',
+          icons: ['icon/Военный ПК.svg', 'icon/Ящик с премиальным оружием.svg', 'icon/Большой ящик с оружием.svg', 'icon/Средний ящик с оружием.svg', 'icon/Деревянный ящик с оружием.svg', 'icon/Ящик с патронами.svg', 'icon/Ящик для гранат.svg', 'icon/Военные припасы.svg', 'icon/Длинный ящик с оружием.svg', 'icon/Сброшенный с воздуха контейнер.svg', 'icon/Военный ящик.png', 'icon/Ящик с припасами для полевого боя.png']
         },
-        { 
-          id: 'civilian', 
-          title: 'Гражданский', 
-          icons: ['icon/Средний ящик с припасами.png','icon/Холодильник.png','icon/кейс с документами.svg', 'icon/Кейс для хранения.svg', 'icon/Ящики.svg', 'icon/Офисные ящики.webp','icon/Большой ящик с материалами.png', 'icon/Чемодан.svg', 'icon/Спортивная сумка.svg', 'icon/Проф. ящик с инструментами.svg', 'icon/Ящик с домашними инструментами.svg', 'icon/Большой набор инструментов.png', 'icon/Деловой чемодан.svg', 'icon/Премиальный кейс.png', 'icon/Домашний ПК.svg', 'icon/Большой ящик.png', 'icon/Брошенный кейс.png', 'icon/Премиальный чемодан.png'] 
+        {
+          id: 'civilian',
+          title: 'Гражданский',
+          icons: ['icon/Средний ящик с припасами.png', 'icon/Холодильник.png', 'icon/кейс с документами.svg', 'icon/Кейс для хранения.svg', 'icon/Ящики.svg', 'icon/Офисные ящики.webp', 'icon/Большой ящик с материалами.png', 'icon/Чемодан.svg', 'icon/Спортивная сумка.svg', 'icon/Проф. ящик с инструментами.svg', 'icon/Ящик с домашними инструментами.svg', 'icon/Большой набор инструментов.png', 'icon/Деловой чемодан.svg', 'icon/Премиальный кейс.png', 'icon/Домашний ПК.svg', 'icon/Большой ящик.png', 'icon/Брошенный кейс.png', 'icon/Премиальный чемодан.png']
         },
-        { 
-          id: 'medical', 
-          title: 'Медицинский', 
-          icons: ['icon/Гуманитарная помощь.png','icon/Медицинский контейнер.svg', 'icon/Сумка с медикаментами.svg', 'icon/Домашний набор первой помощи.svg', 'icon/Большой медицинский ящик.PNG', 'icon/Сундук с экспериментальным предметом.png'] 
+        {
+          id: 'medical',
+          title: 'Медицинский',
+          icons: ['icon/Гуманитарная помощь.png', 'icon/Медицинский контейнер.svg', 'icon/Сумка с медикаментами.svg', 'icon/Домашний набор первой помощи.svg', 'icon/Большой медицинский ящик.PNG', 'icon/Сундук с экспериментальным предметом.png']
         },
-        { 
-          id: 'clothes', 
-          title: 'Одежда', 
-          icons: ['icon/Куртка.svg', 'icon/Рабочая куртка.svg', 'icon/Пальто.svg', 'icon/Хим. костюм.svg'] 
+        {
+          id: 'clothes',
+          title: 'Одежда',
+          icons: ['icon/Куртка.svg', 'icon/Рабочая куртка.svg', 'icon/Пальто.svg', 'icon/Хим. костюм.svg']
         }
       ]
     },
     { id: 'key', title: 'Закрытые комнаты', icons: ['icon/key.jpeg', 'icon/Взломать дверь.png', 'icon/Дверь с кодом.png', 'icon/Ключ от тайника в районе залива.png', 'icon/Карта доступа к зоне управления.png'] },
     { id: 'extract', title: 'Точки эвакуации', icons: ['icon/Эвакуация.svg', 'icon/Платный выход.svg', 'icon/Выход с таймером.svg'] },
     { id: 'spawn', title: 'Точки появления', icons: ['icon/Спавн ЧВК.svg', 'icon/BossSpawn.svg'] },
-    { 
-      id: 'interact', 
-      title: 'Объекты взаимодействия', 
+    {
+      id: 'interact',
+      title: 'Объекты взаимодействия',
       icons: [
-        'icon/Приёмное устр. для припасов.svg', 
-        'icon/Переключатель выхода.png', 
-        'icon/Рубильник для входа.jpg', 
-        'icon/Военный терминал.png', 
-        'icon/Багажник.png', 
-        'icon/Модель самолёта.png', 
+        'icon/Приёмное устр. для припасов.svg',
+        'icon/Переключатель выхода.png',
+        'icon/Рубильник для входа.jpg',
+        'icon/Военный терминал.png',
+        'icon/Багажник.png',
+        'icon/Модель самолёта.png',
         'icon/Автомат для самолётиков.png',
         'icon/Книга с кодами из башни управления.png',
         'icon/Терминал для ввода пароля.png'
-      ] 
+      ]
     },
     { id: 'quest', title: 'Задания', icons: ['icon/Терминал заданий.png'] }
   ];
 
   var MAPS_CONFIG = {
-    farm: { title: 'Ферма', image: 'map/farm.jpg' },
-    valley: { title: 'Долина', image: 'map/valley.jpg' },
-    northridge: { title: 'Нортридж', image: 'map/northridge.jpg' },
-    port: { title: 'Порт', image: 'map/port.jpg' },
-    armory: { title: 'Арсенал (Общая)', image: 'map/armory.jpg' },
+    farm: { title: 'Ферма', image: 'map/farm.png' },
+    valley: { title: 'Долина', image: 'map/valley.png' },
+    northridge: { title: 'Нортридж', image: 'map/northridge.png' },
+    port: { title: 'Порт', image: 'map/port.png' },
+    armory: { title: 'Арсенал (Общая)', image: 'map/armory.png' },
     armory_b1: { title: 'Арсенал (Подвал)', image: 'map/armory_b1.png', parent: 'armory' },
     armory_1f: { title: 'Арсенал (1 Этаж)', image: 'map/armory_1f.png', parent: 'armory' },
     armory_2f: { title: 'Арсенал (2 Этаж)', image: 'map/armory_2f.jpg', parent: 'armory' },
     tv: { title: 'ТВ', image: 'map/tv_1f.jpg' },
     tv_1f: { title: 'ТВ (1 Этаж)', image: 'map/tv_1f.jpg', parent: 'tv' },
     tv_2f: { title: 'ТВ (2 Этаж)', image: 'map/tv_2f.jpg', parent: 'tv' },
-    bay_area: { title: 'Район залива', image: 'map/Район залива.jpg' },
-    airport: { title: 'Аэропорт (Общая)', image: 'map/Аэропорт.jpg' },
+    bay_area: { title: 'Район залива', image: 'map/Район залива.png' },
+    airport: { title: 'Аэропорт (Общая)', image: 'map/Аэропорт.png' },
     airport_1f: { title: 'Аэропорт (1 Этаж)', image: 'map/Аэропорт_1f.png', parent: 'airport' },
     airport_2f: { title: 'Аэропорт (2 Этаж)', image: 'map/Аэропорт_2f.png', parent: 'airport' }
   };
@@ -140,15 +274,15 @@
   var currentMapBounds = [[0, 0], [1000, 1000]];
 
   var activeFilters = new Set();
-  CATEGORIES_CONFIG.forEach(function(cat) {
+  CATEGORIES_CONFIG.forEach(function (cat) {
     activeFilters.add(cat.id);
     if (cat.subcategories) {
-      cat.subcategories.forEach(function(sub) { activeFilters.add(sub.id); });
+      cat.subcategories.forEach(function (sub) { activeFilters.add(sub.id); });
     }
   });
 
   var activeIconFilters = new Set();
-  var expandedCategories = new Set(); 
+  var expandedCategories = new Set();
   var expandedSubcategories = new Set();
 
   function openCenteredPopup(item) {
@@ -169,20 +303,20 @@
       mediaHtml += '</div>';
     }
 
-    var actionBtnsHtml = '';
+    var adminButtonsHtml = '';
     if (isAdmin()) {
-      actionBtnsHtml = 
+      adminButtonsHtml =
         '<div class="popup-actions-container">' +
-          '<button onclick="editMarker(\'' + item.id + '\')" class="popup-edit-btn">Редактировать</button>' +
-          '<button onclick="deleteMarker(\'' + item.id + '\')" class="popup-delete-btn">Удалить</button>' +
+        '<button type="button" onclick="editMarker(\'' + item.id + '\')" class="popup-edit-btn">Редактировать</button>' +
+        '<button type="button" onclick="deleteMarker(\'' + item.id + '\')" class="popup-delete-btn">Удалить</button>' +
         '</div>';
     }
 
-    popupBody.innerHTML = 
-      '<div style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fbbf24; padding-right: 32px;">' + title + '</div>' +
-      (desc ? '<div style="font-size: 13px; color: #d1d5db; margin-bottom: 12px; line-height: 1.45;">' + desc + '</div>' : '') +
+    popupBody.innerHTML =
+      '<div style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #fff;">' + title + '</div>' +
+      (desc ? '<div style="font-size: 13px; color: #ccc; margin-bottom: 12px; line-height: 1.4;">' + desc + '</div>' : '') +
       mediaHtml +
-      actionBtnsHtml;
+      adminButtonsHtml;
 
     overlay.classList.add('active');
   }
@@ -234,21 +368,18 @@
       if (!container) return;
 
       var modes = MAP_MODES_CONFIG[mapId] || MAP_MODES_CONFIG.default;
+      var exists = modes.some(function (m) { return m.id === currentMode; });
+      if (!exists) currentMode = 'operation';
 
-      var exists = modes.some(function(m) { return m.id === currentMode; });
-      if (!exists) {
-        currentMode = 'operation';
-      }
-
-      container.innerHTML = modes.map(function(mode) {
-        return '<button class="mode-btn ' + (mode.id === currentMode ? 'active' : '') + '" data-mode="' + mode.id + '">' +
+      container.innerHTML = modes.map(function (mode) {
+        return '<button type="button" class="mode-btn ' + (mode.id === currentMode ? 'active' : '') + '" data-mode="' + mode.id + '">' +
           mode.name +
-        '</button>';
+          '</button>';
       }).join('');
 
-      container.querySelectorAll('.mode-btn').forEach(function(btn) {
-        btn.addEventListener('click', function(e) {
-          container.querySelectorAll('.mode-btn').forEach(function(b) { b.classList.remove('active'); });
+      container.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          container.querySelectorAll('.mode-btn').forEach(function (b) { b.classList.remove('active'); });
           e.target.classList.add('active');
           currentMode = e.target.getAttribute('data-mode');
           renderMarkers();
@@ -261,20 +392,18 @@
       if (!container) return;
 
       var modes = MAP_MODES_CONFIG[mapId] || MAP_MODES_CONFIG.default;
-      var defaults = selectedModes || modes.map(function(m) { return m.id; });
+      var defaults = selectedModes || modes.map(function (m) { return m.id; });
 
-      container.innerHTML = modes.map(function(m) {
+      container.innerHTML = modes.map(function (m) {
         var isChecked = defaults.indexOf(m.id) !== -1 ? 'checked' : '';
         return '<label class="mode-checkbox-item">' +
           '<input type="checkbox" value="' + m.id + '" ' + isChecked + '>' +
           m.name +
-        '</label>';
+          '</label>';
       }).join('');
     }
 
-    function loadMap(mapKey) {
-      if (mapKey === 'tv') mapKey = 'tv_1f';
-
+    function loadMap(mapKey, onLoadedCallback) {
       var mapConfig = MAPS_CONFIG[mapKey];
       if (!mapConfig) return;
 
@@ -324,6 +453,8 @@
         renderModeSelector(currentMapKey);
         renderModeCheckboxes(currentMapKey);
         renderMarkers();
+
+        if (typeof onLoadedCallback === 'function') onLoadedCallback();
       };
 
       img.onerror = function () {
@@ -364,12 +495,10 @@
     var markerTitleInput = document.getElementById('marker-title');
     var markerCoordsInput = document.getElementById('marker-coords');
     var markerDescInput = document.getElementById('marker-desc');
-    
     var markerImageFileInput = document.getElementById('marker-image-file');
     var markerVideoFileInput = document.getElementById('marker-video-file');
     var imageFileLabelText = document.getElementById('image-file-label-text');
     var videoFileLabelText = document.getElementById('video-file-label-text');
-
     var markerMediaInput = document.getElementById('marker-media');
     var addMarkerBtn = document.getElementById('add-marker-btn');
     var cancelEditBtn = document.getElementById('cancel-edit-btn');
@@ -387,14 +516,14 @@
     }
 
     if (markerImageFileInput) {
-      markerImageFileInput.onchange = function() {
+      markerImageFileInput.onchange = function () {
         if (this.files && this.files[0]) imageFileLabelText.textContent = '🖼️ Выбрано: ' + this.files[0].name;
         else imageFileLabelText.textContent = '🖼️ Загрузить изображение';
       };
     }
 
     if (markerVideoFileInput) {
-      markerVideoFileInput.onchange = function() {
+      markerVideoFileInput.onchange = function () {
         if (this.files && this.files[0]) videoFileLabelText.textContent = '🎥 Выбрано: ' + this.files[0].name;
         else videoFileLabelText.textContent = '🎥 Загрузить видео';
       };
@@ -434,10 +563,10 @@
 
       container.innerHTML = '';
       var allowedIcons = [];
-      CATEGORIES_CONFIG.forEach(function(cat) {
+      CATEGORIES_CONFIG.forEach(function (cat) {
         if (cat.id === selectedCategoryValue) {
           if (cat.subcategories && selectedSubcategoryValue) {
-            cat.subcategories.forEach(function(sub) {
+            cat.subcategories.forEach(function (sub) {
               if (sub.id === selectedSubcategoryValue && sub.icons) allowedIcons = sub.icons;
             });
           } else if (cat.icons) allowedIcons = cat.icons;
@@ -457,7 +586,7 @@
         selected.innerHTML = '<span>Без иконки</span>';
         selectedIconValue = '';
         box.classList.remove('open');
-        container.querySelectorAll('.icon-option-item').forEach(function(i){ i.classList.remove('selected'); });
+        container.querySelectorAll('.icon-option-item').forEach(function (i) { i.classList.remove('selected'); });
         noneItem.classList.add('selected');
       };
       container.appendChild(noneItem);
@@ -466,7 +595,7 @@
         var item = document.createElement('div');
         item.className = 'icon-option-item ' + (selectedIconValue === iconPath ? 'selected' : '');
         var fileName = iconPath.split('/').pop();
-        var cleanName = fileName.replace(/\.[^/.]+$/, "");
+        var cleanName = fileName.replace(/\.[^/.]+$/, '');
         item.innerHTML = '<img src="' + iconPath + '" alt="' + fileName + '"><span>' + cleanName + '</span>';
 
         item.onclick = function (e) {
@@ -511,11 +640,11 @@
       if (!subBox || !subOptionsContainer || !subSelected) return;
 
       subOptionsContainer.innerHTML = '';
-      var targetCat = CATEGORIES_CONFIG.find(function(c){ return c.id === categoryVal; });
+      var targetCat = CATEGORIES_CONFIG.find(function (c) { return c.id === categoryVal; });
 
       if (targetCat && targetCat.subcategories && targetCat.subcategories.length > 0) {
         subBox.style.display = 'block';
-        targetCat.subcategories.forEach(function(sub, idx) {
+        targetCat.subcategories.forEach(function (sub, idx) {
           var opt = document.createElement('div');
           opt.className = 'custom-option' + (idx === 0 ? ' selected' : '');
           opt.setAttribute('data-value', sub.id);
@@ -547,7 +676,7 @@
 
     function setDropdownCategory(catId) {
       selectedCategoryValue = catId;
-      var catObj = CATEGORIES_CONFIG.find(function(c) { return c.id === catId; });
+      var catObj = CATEGORIES_CONFIG.find(function (c) { return c.id === catId; });
       var catSelected = document.getElementById('category-selected');
       if (catSelected) catSelected.textContent = catObj ? catObj.title : 'Лут';
       updateSubcategoriesDropdown(catId);
@@ -555,10 +684,10 @@
 
     function setDropdownSubcategory(subId) {
       selectedSubcategoryValue = subId;
-      var targetCat = CATEGORIES_CONFIG.find(function(c) { return c.id === selectedCategoryValue; });
+      var targetCat = CATEGORIES_CONFIG.find(function (c) { return c.id === selectedCategoryValue; });
       var subTitle = 'Подкатегория (не выбрана)';
       if (targetCat && targetCat.subcategories) {
-        var subObj = targetCat.subcategories.find(function(s) { return s.id === subId; });
+        var subObj = targetCat.subcategories.find(function (s) { return s.id === subId; });
         if (subObj) subTitle = subObj.title;
       }
       var subSelected = document.getElementById('subcategory-selected');
@@ -572,7 +701,7 @@
       if (iconSelected) {
         if (iconPath) {
           var fileName = iconPath.split('/').pop();
-          var cleanName = fileName.replace(/\.[^/.]+$/, "");
+          var cleanName = fileName.replace(/\.[^/.]+$/, '');
           iconSelected.innerHTML = '<img src="' + iconPath + '" alt="' + fileName + '"><span>' + cleanName + '</span>';
         } else {
           iconSelected.innerHTML = '<span>Без иконки</span>';
@@ -589,7 +718,7 @@
       if (markerCoordsInput) markerCoordsInput.value = '';
       if (markerDescInput) markerDescInput.value = '';
       if (markerMediaInput) markerMediaInput.value = '';
-      
+
       if (markerImageFileInput) markerImageFileInput.value = '';
       if (markerVideoFileInput) markerVideoFileInput.value = '';
       if (imageFileLabelText) imageFileLabelText.textContent = '🖼️ Загрузить изображение';
@@ -607,10 +736,9 @@
 
     window.editMarker = function (id) {
       if (!isAdmin()) {
-        alert('У вас нет прав на редактирование!');
+        openAdminModal('login');
         return;
       }
-
       var item = markersData.find(function (m) { return m.id === id; });
       if (!item) return;
 
@@ -630,7 +758,15 @@
       setDropdownCategory(item.category || 'loot');
       if (item.subcategory) setDropdownSubcategory(item.subcategory);
       setDropdownIcon(item.icon || '');
-      renderModeCheckboxes(item.map || currentMapKey, item.modes);
+
+      var targetMap = item.map || currentMapKey;
+      if (targetMap !== currentMapKey) {
+        loadMap(targetMap, function () {
+          renderModeCheckboxes(targetMap, item.modes);
+        });
+      } else {
+        renderModeCheckboxes(targetMap, item.modes);
+      }
 
       if (addMarkerBtn) addMarkerBtn.textContent = 'Сохранить изменения';
       if (cancelEditBtn) cancelEditBtn.style.display = 'block';
@@ -660,12 +796,12 @@
         catCard.className = 'cat-card ' + (isCatActive ? '' : 'disabled');
         catCard.innerHTML =
           '<div class="cat-left">' +
-            '<span class="eye-icon">' + (isCatActive ? '👁' : '🙈') + '</span>' +
-            '<span class="cat-title">' + cat.title + '</span>' +
+          '<span class="eye-icon">' + (isCatActive ? '👁️' : '🙈') + '</span>' +
+          '<span class="cat-title">' + cat.title + '</span>' +
           '</div>' +
           '<div class="cat-right">' +
-            '<span class="cat-count">' + catCount + '</span>' +
-            ((cat.subcategories || (cat.icons && cat.icons.length > 0)) ? '<span class="chevron">' + (isExpanded ? '˅' : '›') + '</span>' : '') +
+          '<span class="cat-count">' + catCount + '</span>' +
+          ((cat.subcategories || (cat.icons && cat.icons.length > 0)) ? '<span class="chevron">' + (isExpanded ? '˅' : '›') + '</span>' : '') +
           '</div>';
 
         var eyeBtn = catCard.querySelector('.eye-icon');
@@ -704,17 +840,17 @@
 
               var subCard = document.createElement('div');
               subCard.className = 'subcat-wrapper';
-              
+
               var subHeader = document.createElement('div');
               subHeader.className = 'cat-card ' + (isSubActive ? '' : 'disabled');
               subHeader.innerHTML =
                 '<div class="cat-left">' +
-                  '<span class="eye-icon">' + (isSubActive ? '👁' : '🙈') + '</span>' +
-                  '<span class="cat-title">' + sub.title + '</span>' +
+                '<span class="eye-icon">' + (isSubActive ? '👁️' : '🙈') + '</span>' +
+                '<span class="cat-title">' + sub.title + '</span>' +
                 '</div>' +
                 '<div class="cat-right">' +
-                  '<span class="cat-count">' + subCount + '</span>' +
-                  (sub.icons && sub.icons.length > 0 ? '<span class="chevron">' + (isSubExpanded ? '˅' : '›') + '</span>' : '') +
+                '<span class="cat-count">' + subCount + '</span>' +
+                (sub.icons && sub.icons.length > 0 ? '<span class="chevron">' + (isSubExpanded ? '˅' : '›') + '</span>' : '') +
                 '</div>';
 
               var subEyeBtn = subHeader.querySelector('.eye-icon');
@@ -842,7 +978,7 @@
           }
 
           if (lastSelectedMarker && lastSelectedMarker._icon) {
-            ['glow-loot', 'glow-key', 'glow-extract', 'glow-spawn', 'glow-interact', 'glow-quest'].forEach(function(cls) {
+            ['glow-loot', 'glow-key', 'glow-extract', 'glow-spawn', 'glow-interact', 'glow-quest'].forEach(function (cls) {
               lastSelectedMarker._icon.classList.remove(cls);
             });
           }
@@ -862,7 +998,7 @@
 
     window.deleteMarker = function (id) {
       if (!isAdmin()) {
-        alert('У вас нет прав на удаление!');
+        openAdminModal('login');
         return;
       }
       markerToDeleteId = id;
@@ -879,19 +1015,18 @@
 
     if (confirmDeleteBtn) {
       confirmDeleteBtn.onclick = function () {
-        if (markerToDeleteId) {
-          markersData = markersData.filter(function (m) { return m.id !== markerToDeleteId; });
-          renderCategoryTree();
-          renderMarkers();
-          markerToDeleteId = null;
-        }
+        if (!markerToDeleteId) return;
+        markersData = markersData.filter(function (m) { return m.id !== markerToDeleteId; });
+        markerToDeleteId = null;
         if (confirmModal) confirmModal.classList.remove('active');
+        renderCategoryTree();
+        renderMarkers();
       };
     }
 
     map.on('click', function (e) {
       if (lastSelectedMarker && lastSelectedMarker._icon) {
-        ['glow-loot', 'glow-key', 'glow-extract', 'glow-spawn', 'glow-interact', 'glow-quest'].forEach(function(cls) {
+        ['glow-loot', 'glow-key', 'glow-extract', 'glow-spawn', 'glow-interact', 'glow-quest'].forEach(function (cls) {
           lastSelectedMarker._icon.classList.remove(cls);
         });
         lastSelectedMarker = null;
@@ -911,22 +1046,12 @@
       }
     });
 
-    function readFileAsBase64(file) {
-      return new Promise(function (resolve, reject) {
-        var reader = new FileReader();
-        reader.onload = function () { resolve(reader.result); };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     if (addMarkerBtn) {
-      addMarkerBtn.onclick = async function () {
+      addMarkerBtn.onclick = function () {
         if (!isAdmin()) {
-          alert('У вас нет прав на создание или изменение меток!');
+          openAdminModal('login');
           return;
         }
-
         if (!markerCoordsInput || !markerCoordsInput.value) {
           alert('Сначала кликните по карте, чтобы получить координаты!');
           return;
@@ -944,79 +1069,97 @@
             return;
           }
 
-          var imageBase64 = null;
-          var videoBase64 = null;
-
-          if (markerImageFileInput && markerImageFileInput.files && markerImageFileInput.files[0]) {
-            imageBase64 = await readFileAsBase64(markerImageFileInput.files[0]);
-          }
-
-          if (markerVideoFileInput && markerVideoFileInput.files && markerVideoFileInput.files[0]) {
-            videoBase64 = await readFileAsBase64(markerVideoFileInput.files[0]);
-          }
-
-          var mediaText = markerMediaInput ? markerMediaInput.value : '';
+          var imageFile = markerImageFileInput && markerImageFileInput.files ? markerImageFileInput.files[0] : null;
+          var videoFile = markerVideoFileInput && markerVideoFileInput.files ? markerVideoFileInput.files[0] : null;
+          var mediaText = markerMediaInput ? markerMediaInput.value.trim() : '';
 
           var checkedModes = [];
-          var modeCheckboxes = document.querySelectorAll('#marker-modes-container input[type="checkbox"]:checked');
-          modeCheckboxes.forEach(function(cb) {
+          document.querySelectorAll('#marker-modes-container input[type="checkbox"]:checked').forEach(function (cb) {
             checkedModes.push(cb.value);
           });
 
-          if (editingMarkerId) {
-            var idx = markersData.findIndex(function (m) { return m.id === editingMarkerId; });
-            if (idx !== -1) {
-              var old = markersData[idx];
-              markersData[idx] = {
-                id: old.id,
-                map: old.map || currentMapKey,
-                createdBy: old.createdBy,
+          function finishSave(imgSrc, vidSrc) {
+            var titleVal = (markerTitleInput && markerTitleInput.value.trim()) || 'Новая метка';
+            var descVal = (markerDescInput && markerDescInput.value.trim()) || '';
+
+            if (editingMarkerId) {
+              var idx = markersData.findIndex(function (m) { return m.id === editingMarkerId; });
+              if (idx !== -1) {
+                var old = markersData[idx];
+                markersData[idx] = {
+                  id: old.id,
+                  map: old.map || currentMapKey,
+                  createdBy: old.createdBy,
+                  category: selectedCategoryValue,
+                  subcategory: selectedSubcategoryValue || null,
+                  title: titleVal,
+                  coords: coords,
+                  icon: selectedIconValue || null,
+                  modes: checkedModes,
+                  image: imgSrc !== undefined ? imgSrc : old.image,
+                  video: vidSrc !== undefined ? vidSrc : old.video,
+                  media: mediaText,
+                  description: descVal
+                };
+              }
+            } else {
+              markersData.push({
+                id: 'mark_' + Date.now(),
+                map: currentMapKey,
+                createdBy: 'admin',
                 category: selectedCategoryValue,
                 subcategory: selectedSubcategoryValue || null,
-                title: (markerTitleInput && markerTitleInput.value) || 'Новая метка',
+                title: titleVal,
                 coords: coords,
                 icon: selectedIconValue || null,
                 modes: checkedModes,
-                image: imageBase64 !== null ? imageBase64 : old.image,
-                video: videoBase64 !== null ? videoBase64 : old.video,
+                image: imgSrc || null,
+                video: vidSrc || null,
                 media: mediaText,
-                description: (markerDescInput && markerDescInput.value) || ''
-              };
+                description: descVal
+              });
             }
-          } else {
-            var newMarker = {
-              id: 'mark_' + Date.now(),
-              map: currentMapKey,
-              createdBy: currentUserId,
-              category: selectedCategoryValue,
-              subcategory: selectedSubcategoryValue || null,
-              title: (markerTitleInput && markerTitleInput.value) || 'Новая метка',
-              coords: coords,
-              icon: selectedIconValue || null,
-              modes: checkedModes,
-              image: imageBase64,
-              video: videoBase64,
-              media: mediaText,
-              description: (markerDescInput && markerDescInput.value) || ''
-            };
-            markersData.push(newMarker);
+
+            renderCategoryTree();
+            renderMarkers();
+            resetForm();
           }
 
-          renderCategoryTree();
-          renderMarkers();
-          resetForm();
-        } catch (e) {
-          alert('Ошибка при обработке метки или файлов');
+          if (imageFile) {
+            var r1 = new FileReader();
+            r1.onload = function (ev) {
+              if (videoFile) {
+                var r2 = new FileReader();
+                r2.onload = function (ev2) { finishSave(ev.target.result, ev2.target.result); };
+                r2.readAsDataURL(videoFile);
+              } else {
+                finishSave(ev.target.result, undefined);
+              }
+            };
+            r1.readAsDataURL(imageFile);
+          } else if (videoFile) {
+            var r3 = new FileReader();
+            r3.onload = function (ev3) { finishSave(undefined, ev3.target.result); };
+            r3.readAsDataURL(videoFile);
+          } else {
+            finishSave(undefined, undefined);
+          }
+        } catch (err) {
+          alert('Ошибка при обработке метки');
         }
       };
     }
 
     if (saveJsonBtn) {
       saveJsonBtn.onclick = function () {
-        var dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(markersData, null, 2));
+        if (!isAdmin()) {
+          openAdminModal('login');
+          return;
+        }
+        var dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(markersData, null, 2));
         var downloadAnchor = document.createElement('a');
-        downloadAnchor.setAttribute("href", dataStr);
-        downloadAnchor.setAttribute("download", "markers.json");
+        downloadAnchor.setAttribute('href', dataStr);
+        downloadAnchor.setAttribute('download', 'markers.json');
         document.body.appendChild(downloadAnchor);
         downloadAnchor.click();
         downloadAnchor.remove();
@@ -1025,9 +1168,9 @@
 
     function fetchMarkers() {
       fetch('markers.json')
-        .then(function (res) { return res.json(); })
+        .then(function (r) { return r.json(); })
         .then(function (data) {
-          markersData = data;
+          markersData = Array.isArray(data) ? data : [];
           renderCategoryTree();
           renderMarkers();
         })

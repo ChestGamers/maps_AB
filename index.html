@@ -3,43 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARENA BREAKOUT — КАРТА ЛУТА</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <title>ARENA BREAKOUT — ТАКТИЧЕСКАЯ КАРТА</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div id="map"></div>
 
-  <button id="open-filters-btn" class="floating-btn" type="button">Карта и Фильтры</button>
+  <!-- Правый стек: режимы рейда и переключатели этажей столбиком -->
+  <div class="hud-right-stack">
+    <div class="hud-modes-panel">
+      <div class="hud-panel-label">Режим рейда</div>
+      <div class="mode-selector" id="mode-selector"></div>
+    </div>
 
-  <aside id="sidebar" class="sidebar">
+    <div class="hud-floors-panel">
+      <div id="airport-floors" class="floor-selector" style="display: none;">
+        <div class="hud-panel-label">Аэропорт</div>
+        <button type="button" class="floor-btn" data-map="airport">Общая карта</button>
+        <button type="button" class="floor-btn" data-map="airport_1f">1 Этаж</button>
+        <button type="button" class="floor-btn" data-map="airport_2f">2 Этаж</button>
+      </div>
+
+      <div id="armory-floors" class="floor-selector" style="display: none;">
+        <div class="hud-panel-label">Арсенал</div>
+        <button type="button" class="floor-btn" data-map="armory">Общая карта</button>
+        <button type="button" class="floor-btn" data-map="armory_b1">Подвал</button>
+        <button type="button" class="floor-btn" data-map="armory_1f">1 Этаж</button>
+        <button type="button" class="floor-btn" data-map="armory_2f">2 Этаж</button>
+      </div>
+
+      <div id="telecenter-floors" class="floor-selector" style="display: none;">
+        <div class="hud-panel-label">ТВ-Центр</div>
+        <button type="button" class="floor-btn" data-map="tv">Общая карта</button>
+        <button type="button" class="floor-btn" data-map="tv_1f">1 Этаж</button>
+        <button type="button" class="floor-btn" data-map="tv_2f">2 Этаж</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка открытия сайдбара на мобильных экранах -->
+  <button type="button" id="open-filters-btn" class="floating-btn">Карта и Фильтры</button>
+
+  <div id="sidebar" class="sidebar">
     <div class="sidebar-header">
-      <h2>Карта и Фильтры</h2>
-      <button id="close-sidebar-btn" class="close-btn" type="button" aria-label="Закрыть панель">&times;</button>
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <h2>ARENA BREAKOUT // MAP</h2>
+      </div>
+      <button type="button" id="close-sidebar-btn" class="close-btn">&times;</button>
     </div>
 
     <div class="sidebar-content">
-      <div class="section-title">ВЫБОР КАРТЫ</div>
+      <div class="section-title">ЛОКАЦИЯ</div>
       <div class="map-cards-grid">
         <div class="map-card active" data-map="farm">
-          <img src="map/farm.jpg" alt="Ферма">
+          <img src="map/farm.png" alt="Ферма">
           <span class="map-card-title">Ферма</span>
         </div>
         <div class="map-card" data-map="valley">
-          <img src="map/valley.jpg" alt="Долина">
+          <img src="map/valley.png" alt="Долина">
           <span class="map-card-title">Долина</span>
         </div>
         <div class="map-card" data-map="northridge">
-          <img src="map/northridge.jpg" alt="Нортридж">
+          <img src="map/northridge.png" alt="Нортридж">
           <span class="map-card-title">Нортридж</span>
         </div>
         <div class="map-card" data-map="port">
-          <img src="map/port.jpg" alt="Порт">
+          <img src="map/port.png" alt="Порт">
           <span class="map-card-title">Порт</span>
         </div>
         <div class="map-card" data-map="armory">
-          <img src="map/armory.jpg" alt="Арсенал">
+          <img src="map/armory.png" alt="Арсенал">
           <span class="map-card-title">Арсенал</span>
         </div>
         <div class="map-card" data-map="tv">
@@ -47,54 +83,33 @@
           <span class="map-card-title">ТВ</span>
         </div>
         <div class="map-card" data-map="bay_area">
-          <img src="map/Район залива.jpg" alt="Район залива">
+          <img src="map/Район залива.png" alt="Район залива">
           <span class="map-card-title">Район залива</span>
         </div>
         <div class="map-card" data-map="airport">
-          <img src="map/Аэропорт.jpg" alt="Аэропорт">
+          <img src="map/Аэропорт.png" alt="Аэропорт">
           <span class="map-card-title">Аэропорт</span>
         </div>
       </div>
 
-      <!-- Переключатель этажей Аэропорта -->
-      <div id="airport-floors" class="floor-selector" style="display: none;">
-        <button class="floor-btn" type="button" data-map="airport_1f">1 Этаж</button>
-        <button class="floor-btn" type="button" data-map="airport_2f">2 Этаж</button>
+      <div class="section-header-row" style="margin-top: 14px;">
+        <div class="section-title" style="margin-bottom: 0;">ФИЛЬТРЫ И ПОИСК</div>
+        <button type="button" id="reset-icon-filters-btn" class="reset-link-btn" style="display: none;">Сбросить иконки</button>
       </div>
-
-      <!-- Переключатель этажей Арсенала -->
-      <div id="armory-floors" class="floor-selector" style="display: none;">
-        <button class="floor-btn" type="button" data-map="armory_b1">Подвал</button>
-        <button class="floor-btn" type="button" data-map="armory_1f">1 Этаж</button>
-        <button class="floor-btn" type="button" data-map="armory_2f">2 Этаж</button>
-      </div>
-
-      <!-- Переключатель этажей ТВ-Центра -->
-      <div id="telecenter-floors" class="floor-selector" style="display: none;">
-        <button class="floor-btn" type="button" data-map="tv_1f">1 Этаж</button>
-        <button class="floor-btn" type="button" data-map="tv_2f">2 Этаж</button>
-      </div>
-
-      <div class="section-title">РЕЖИМ КАРТЫ</div>
-      <div class="mode-selector" id="mode-selector"></div>
-
-      <div class="section-title" style="margin-top: 15px;">ПОИСК МЕТКИ</div>
       <input type="text" id="filter-search" placeholder="Поиск по названию...">
-      <button id="reset-icon-filters-btn" class="action-btn secondary" type="button" style="display: none; margin-bottom: 10px; font-size: 12px; padding: 6px;">Сбросить выбор иконок</button>
 
-      <div class="section-title" style="margin-top: 5px;">КАТЕГОРИИ</div>
+      <div class="section-title" style="margin-top: 6px;">ОБЪЕКТЫ</div>
       <div id="category-tree"></div>
 
-      <div class="add-marker-container" style="margin-top: 20px;">
-        <div id="toggle-add-marker" class="cat-card" style="margin-bottom: 0;">
-          <span>Добавить метку</span>
+      <div class="add-marker-container" style="margin-top: 18px;">
+        <div id="toggle-add-marker" class="cat-card editor-toggle" style="margin-bottom: 0;">
+          <span>+ Добавить метку</span>
           <span id="add-marker-arrow" style="transition: transform 0.2s;">›</span>
         </div>
 
         <div id="add-marker-section" class="collapsible-content">
-          <div class="section-title">ПОКАЗЫВАТЬ В РЕЖИМАХ</div>
+          <div class="section-title">Показывать в режимах</div>
           <div class="modes-checkbox-group" id="marker-modes-container"></div>
-
           <input type="text" id="marker-title" placeholder="Название метки">
           <input type="text" id="marker-coords" placeholder="Координаты (кликните по карте)" readonly>
           <textarea id="marker-desc" placeholder="Описание" rows="3"></textarea>
@@ -134,28 +149,49 @@
             <div class="options-container icon-options-grid" id="icon-options"></div>
           </div>
 
-          <button id="add-marker-btn" class="action-btn" type="button">Добавить на карту</button>
-          <button id="cancel-edit-btn" class="action-btn secondary" type="button" style="display: none;">Отменить редактирование</button>
-          <button id="save-json-btn" class="action-btn secondary" type="button">Сохранить markers.json</button>
+          <button type="button" id="add-marker-btn" class="action-btn">Добавить на карту</button>
+          <button type="button" id="cancel-edit-btn" class="action-btn secondary" style="display: none; margin-bottom: 8px;">Отменить редактирование</button>
+          <button type="button" id="save-json-btn" class="action-btn secondary">Сохранить markers.json</button>
         </div>
       </div>
     </div>
-  </aside>
+  </div>
 
+  <!-- Попап метки -->
   <div id="custom-popup-overlay" class="custom-popup-overlay">
     <div class="custom-popup-card">
-      <button id="custom-popup-close" class="custom-popup-close" type="button" aria-label="Закрыть окно">&times;</button>
+      <button type="button" id="custom-popup-close" class="custom-popup-close">&times;</button>
       <div id="custom-popup-body"></div>
     </div>
   </div>
 
+  <!-- Модалка подтверждения удаления -->
   <div id="confirm-modal" class="modal-overlay">
     <div class="modal-card">
-      <div class="section-title" style="margin-bottom: 12px; font-size: 13px; justify-content: center;">УДАЛЕНИЕ МЕТКИ</div>
-      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">Вы действительно хотите удалить эту метку?</p>
+      <div class="section-title" style="margin-bottom: 12px; font-size: 14px; color: #f59e0b;">Удаление метки</div>
+      <p style="font-size: 13px; color: #ccc; margin-bottom: 15px;">Вы действительно хотите удалить эту метку?</p>
       <div class="modal-actions">
-        <button id="cancel-delete-btn" class="action-btn secondary" type="button">Отмена</button>
-        <button id="confirm-delete-btn" class="action-btn" type="button" style="background: var(--danger); color: #fff;">Удалить</button>
+        <button type="button" id="cancel-delete-btn" class="action-btn secondary">Отмена</button>
+        <button type="button" id="confirm-delete-btn" class="action-btn danger">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Модальное окно входа / выхода из режима администратора -->
+  <div id="admin-modal" class="modal-overlay">
+    <div class="modal-card admin-modal-card">
+      <button type="button" id="close-admin-modal" class="custom-popup-close">&times;</button>
+      <div id="admin-modal-title" class="section-title" style="margin-bottom: 10px; color: var(--accent);">Режим администратора</div>
+      <p id="admin-modal-desc" class="admin-modal-desc">Введите пароль для доступа к редактированию меток и сохранению markers.json.</p>
+
+      <div id="admin-login-fields">
+        <input type="password" id="admin-password-input" placeholder="Пароль администратора" autocomplete="current-password">
+        <div id="admin-modal-error" class="admin-modal-error" style="display: none;"></div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 12px;">
+        <button type="button" id="cancel-admin-modal-btn" class="action-btn secondary">Отмена</button>
+        <button type="button" id="confirm-admin-modal-btn" class="action-btn">Войти</button>
       </div>
     </div>
   </div>
