@@ -2684,5 +2684,47 @@
     "video": null,
     "media": "",
     "description": ""
+  },
+  {
+    "id": "mark_1797340726103",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "military",
+    "title": "Ящик для гранат",
+    "coords": [
+      630,
+      792.8
+    ],
+    "icon": "icon/Ящик для гранат.svg",
+    "modes": [
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797340740848",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "military",
+    "title": "Ящик для гранат",
+    "coords": [
+      615.3,
+      790.5
+    ],
+    "icon": "icon/Ящик для гранат.svg",
+    "modes": [
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
   }
 ]
