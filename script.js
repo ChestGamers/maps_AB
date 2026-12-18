@@ -279,25 +279,56 @@
         }
       ]
     },
-    { id: 'key', title: 'Закрытые комнаты', icons: ['icon/key.jpeg', 'icon/Взломать дверь.png', 'icon/Дверь с кодом.png', 'icon/Ключ от тайника в районе залива.png', 'icon/Карта доступа к зоне управления.png'] },
-    { id: 'extract', title: 'Точки эвакуации', icons: ['icon/Эвакуация.svg', 'icon/Платный выход.svg', 'icon/Выход с таймером.svg'] },
-    { id: 'spawn', title: 'Точки появления', icons: ['icon/Спавн ЧВК.svg', 'icon/BossSpawn.svg'] },
+    	{ 
+	id: 'key',
+	title: 'Закрытые комнаты',
+	icons: [
+		'icon/key.jpeg',
+		'icon/Взломать дверь.png',
+		'icon/Дверь с кодом.png',
+		'icon/Ключ от тайника в районе залива.png',
+		'icon/Карта доступа к зоне управления.png'
+	] 
+	},
+    	{ 
+	id: 'extract',
+	title: 'Точки эвакуации',
+	icons: [
+		'icon/Эвакуация.svg',
+		'icon/Платный выход.svg',
+		'icon/Выход с таймером.svg'
+	] 
+	},
+    	{ 
+	id: 'spawn',
+	title: 'Точки появления',
+	icons: [
+		'icon/Спавн ЧВК.svg',
+		'icon/BossSpawn.svg'
+	] 
+	},
     {
       id: 'interact',
       title: 'Объекты взаимодействия',
       icons: [
-        'icon/Приёмное устр. для припасов.svg',
-        'icon/Переключатель выхода.png',
-        'icon/Рубильник для входа.jpg',
-        'icon/Военный терминал.png',
-        'icon/Багажник.png',
-        'icon/Модель самолёта.png',
-        'icon/Автомат для самолётиков.png',
-        'icon/Книга с кодами из башни управления.png',
-        'icon/Терминал для ввода пароля.png'
+        	'icon/Приёмное устр. для припасов.svg',
+        	'icon/Переключатель выхода.png',
+        	'icon/Рубильник для входа.jpg',
+        	'icon/Военный терминал.png',
+        	'icon/Багажник.png',
+        	'icon/Модель самолёта.png',
+        	'icon/Автомат для самолётиков.png',
+        	'icon/Книга с кодами из башни управления.png',
+        	'icon/Терминал для ввода пароля.png'
       ]
     },
-    { id: 'quest', title: 'Задания', icons: ['icon/Терминал заданий.png'] }
+    { 
+	id: 'quest',
+	title: 'Задания',
+	icons: [
+		'icon/Терминал заданий.png'
+	] 
+	}
   ];
 
   var MAPS_CONFIG = {
@@ -395,7 +426,7 @@
     map = L.map('map', {
       crs: L.CRS.Simple,
       minZoom: -5,
-      maxZoom: 3,
+      maxZoom: 4,
       zoomSnap: 0.1,
       attributionControl: false,
       zoomControl: false,
