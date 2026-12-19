@@ -11,6 +11,11 @@
 
   <div id="map"></div>
 
+  <!-- Кнопка возврата сайдбара на ПК -->
+  <button type="button" id="desktop-open-sidebar-btn" class="desktop-sidebar-toggle" title="Открыть меню">
+    <span>&#9776; Карта и фильтры</span>
+  </button>
+
   <!-- Правый стек: режимы рейда и переключатели этажей столбиком -->
   <div class="hud-right-stack">
     <div class="hud-modes-panel">
@@ -52,7 +57,7 @@
         <span class="brand-dot"></span>
         <h2>ARENA BREAKOUT // КАРТА ЛУТА</h2>
       </div>
-      <button type="button" id="close-sidebar-btn" class="close-btn">&times;</button>
+      <button type="button" id="close-sidebar-btn" class="close-btn" title="Скрыть меню">&times;</button>
     </div>
 
     <div class="sidebar-content">
@@ -177,7 +182,7 @@
     </div>
   </div>
 
-<!-- Модальное окно входа / выхода из режима администратора -->
+  <!-- Модальное окно входа / выхода из режима администратора -->
   <div id="admin-modal" class="modal-overlay">
     <div class="modal-card admin-modal-card">
       <button type="button" id="close-admin-modal" class="custom-popup-close">&times;</button>
