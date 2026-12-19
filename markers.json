@@ -8074,5 +8074,501 @@
     "video": null,
     "media": "",
     "description": ""
+  },
+  {
+    "id": "mark_1797639031604",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      352.2,
+      305.8
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639129590",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      416.5,
+      452.3
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639175883",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      518.7,
+      959.8
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639196340",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      538.8,
+      967
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639223134",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      645.5,
+      986
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639274872",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      526.5,
+      1021.7
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639359002",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      689.7,
+      1077.1
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639392966",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      659.1,
+      1151.9
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639426752",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      782.9,
+      1085.4
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639460872",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      782.4,
+      1178.1
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639476164",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      784,
+      1190.7
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639577435",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      713.5,
+      1390.4
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639595296",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      711.5,
+      1440.9
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639618966",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      721.3,
+      1426.6
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639646216",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      632.1,
+      1395.4
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639672320",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      600.9,
+      1628.3
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639722144",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      499.8,
+      1152.4
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639766617",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      440.1,
+      976.6
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639787450",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      441.2,
+      926.5
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639814093",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      391.7,
+      936.9
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639841460",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      327.9,
+      777
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639873912",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Брошенный кейс",
+    "coords": [
+      299,
+      601.3
+    ],
+    "icon": "icon/Брошенный кейс.png",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797639897946",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "medical",
+    "title": "Сундук с экспериментальным предметом",
+    "coords": [
+      216.6,
+      393.5
+    ],
+    "icon": "icon/Сундук с экспериментальным предметом.png",
+    "modes": [
+      "operation",
+      "lockdown"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
   }
 ]
