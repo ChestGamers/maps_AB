@@ -88,6 +88,11 @@ html, body {
   background: #fbbf24;
 }
 
+/* Кнопка возврата сайдбара на ПК */
+.desktop-sidebar-toggle {
+  display: none;
+}
+
 /* --- ЛЕВЫЙ САЙДБАР (HUD) --- */
 .sidebar {
   position: fixed;
@@ -358,11 +363,16 @@ html, body {
   border-color: var(--accent);
 }
 
-/* --- ДЕСКТОПНАЯ ВЕРСИЯ (ОТ 900PX): СТОЛБИК СПРАВА СНИЗУ --- */
+/* --- ДЕСКТОПНАЯ ВЕРСИЯ (ОТ 900PX): СТОЛБИК СПРАВА СНИЗУ + СКРЫТИЕ САЙДБАРА --- */
 @media (min-width: 900px) {
-  .floating-btn,
-  .close-btn {
+  .floating-btn {
     display: none;
+  }
+
+  .close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .sidebar {
@@ -372,6 +382,38 @@ html, body {
     width: 340px;
     border-radius: 12px;
     border: 1px solid var(--border-subtle);
+  }
+
+  .sidebar.collapsed {
+    left: -370px;
+  }
+
+  .desktop-sidebar-toggle.visible {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 1600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--accent);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+
+  .desktop-sidebar-toggle.visible:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
   }
 
   .hud-right-stack {
