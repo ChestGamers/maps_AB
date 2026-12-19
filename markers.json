@@ -7577,8 +7577,8 @@
     "subcategory": "clothes",
     "title": "Куртка",
     "coords": [
-      274.6,
-      678.1
+      277.3,
+      674.3
     ],
     "icon": "icon/Куртка.svg",
     "modes": [
@@ -7647,6 +7647,424 @@
       704.3
     ],
     "icon": "icon/Куртка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637700808",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      279.2,
+      678.8
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637744560",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      338.6,
+      921.3
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637795764",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      470.4,
+      1058.6
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637824700",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      454.5,
+      1435.8
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637848250",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      519.5,
+      1676.1
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637873706",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      740.4,
+      1513.3
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637901076",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      711.3,
+      1388.4
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637929564",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      639.8,
+      1191.9
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637947721",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      663.4,
+      1151.4
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797637979872",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      650.8,
+      985
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638000058",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "civilian",
+    "title": "Спортивная сумка",
+    "coords": [
+      622.8,
+      739.2
+    ],
+    "icon": "icon/Спортивная сумка.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638136518",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      219.5,
+      387.9
+    ],
+    "icon": "icon/касса.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638171796",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      357.6,
+      475.3
+    ],
+    "icon": "icon/касса.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638184839",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      329.6,
+      499.1
+    ],
+    "icon": "icon/касса.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638215063",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      289.5,
+      622.7
+    ],
+    "icon": "icon/касса.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638248216",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      276.8,
+      775.3
+    ],
+    "icon": "icon/касса.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638273183",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      346.9,
+      966.6
+    ],
+    "icon": "icon/касса.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638303430",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      346,
+      938.6
+    ],
+    "icon": "icon/касса.svg",
+    "modes": [
+      "operation",
+      "lockdown",
+      "forbidden"
+    ],
+    "image": null,
+    "video": null,
+    "media": "",
+    "description": ""
+  },
+  {
+    "id": "mark_1797638332851",
+    "map": "farm",
+    "createdBy": "admin",
+    "category": "loot",
+    "subcategory": "valuable",
+    "title": "касса",
+    "coords": [
+      722.4,
+      1361.6
+    ],
+    "icon": "icon/касса.svg",
     "modes": [
       "operation",
       "lockdown",
