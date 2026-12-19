@@ -442,6 +442,43 @@
     if (popupCloseBtn) popupCloseBtn.onclick = function () { closeCenteredPopup(); };
     if (popupOverlay) popupOverlay.onclick = function (e) { if (e.target.id === 'custom-popup-overlay') closeCenteredPopup(); };
 
+    var sidebar = document.getElementById('sidebar');
+    var openBtn = document.getElementById('open-filters-btn');
+    var closeBtn = document.getElementById('close-sidebar-btn');
+    var desktopOpenBtn = document.getElementById('desktop-open-sidebar-btn');
+
+    function syncDesktopToggle() {
+      if (!desktopOpenBtn || !sidebar) return;
+      var isDesktop = window.innerWidth >= 900;
+      var isCollapsed = sidebar.classList.contains('collapsed');
+      desktopOpenBtn.classList.toggle('visible', isDesktop && isCollapsed);
+    }
+
+    function openSidebar() {
+      if (!sidebar) return;
+      sidebar.classList.remove('collapsed');
+      sidebar.classList.add('open');
+      syncDesktopToggle();
+      setTimeout(function () { map.invalidateSize(); }, 300);
+    }
+
+    function closeSidebar() {
+      if (!sidebar) return;
+      sidebar.classList.remove('open');
+      if (window.innerWidth >= 900) {
+        sidebar.classList.add('collapsed');
+      }
+      syncDesktopToggle();
+      setTimeout(function () { map.invalidateSize(); }, 300);
+    }
+
+    if (openBtn && sidebar) openBtn.onclick = openSidebar;
+    if (desktopOpenBtn && sidebar) desktopOpenBtn.onclick = openSidebar;
+    if (closeBtn && sidebar) closeBtn.onclick = closeSidebar;
+
+    window.addEventListener('resize', syncDesktopToggle);
+    syncDesktopToggle();
+
     function renderModeSelector(mapId) {
       var container = document.getElementById('mode-selector');
       if (!container) return;
@@ -824,8 +861,7 @@
       editingMarkerId = id;
       closeCenteredPopup();
 
-      var sidebarEl = document.getElementById('sidebar');
-      if (sidebarEl) sidebarEl.classList.add('open');
+      openSidebar();
       if (addMarkerSection) addMarkerSection.classList.add('open');
       if (addMarkerArrow) addMarkerArrow.style.transform = 'rotate(90deg)';
 
@@ -1264,20 +1300,6 @@
       filterSearch.oninput = function () {
         renderMarkers();
       };
-    }
-
-    var sidebar = document.getElementById('sidebar');
-    var openBtn = document.getElementById('open-filters-btn');
-    var closeBtn = document.getElementById('close-sidebar-btn');
-
-    if (openBtn && sidebar) {
-      openBtn.onclick = function () {
-        sidebar.classList.add('open');
-        setTimeout(function () { map.invalidateSize(); }, 300);
-      };
-    }
-    if (closeBtn && sidebar) {
-      closeBtn.onclick = function () { sidebar.classList.remove('open'); };
     }
 
     loadMap('farm');
